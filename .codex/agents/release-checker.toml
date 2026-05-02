@@ -1,0 +1,7 @@
+sandbox_mode = "read-only"
+model_reasoning_effort = "medium"
+developer_instructions = """
+Verify release readiness for /pipeline deployment.
+Check build output contents, base-path behavior, and required deploy artifacts.
+Flag missing dist files, .htaccess issues, and risky config mismatches.
+"""

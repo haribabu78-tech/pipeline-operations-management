@@ -1,0 +1,10 @@
+node_modules/
+dist/
+dist-native/
+ios/
+android/
+release/
+dist/index.html
+.env
+build/
+service-account.json

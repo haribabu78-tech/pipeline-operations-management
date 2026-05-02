@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find:*)",
+      "Bash(wc -l /c/Users/shree/Downloads/pipeline/src/api/*.ts)",
+      "Bash(ls -1 /c/Users/shree/Downloads/pipeline/src/api/*.ts)",
+      "Bash(xargs -I {} basename {})",
+      "Bash(npx tsc:*)",
+      "Bash(git stash:*)",
+      "Bash(npm run:*)",
+      "Bash(grep -r \"confirm_order_by_razorpay\\\\|confirm.*razorpay\" /c/Users/shree/Downloads/pipeline/src --include=*.ts --include=*.tsx)",
+      "Bash(grep -r \"VITE_USE_FIRESTORE\" /c/Users/shree/Downloads/pipeline/src/api/*.ts)",
+      "Bash(ls -la \"c:\\\\Users\\\\shree\\\\Downloads\\\\pipeline\\\\.env\"*)",
+      "WebFetch(domain:asquaregokarting.com)"
+    ]
+  }
+}

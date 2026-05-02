@@ -1,0 +1,41 @@
+# Project-scoped Codex configuration for the Pipeline app.
+# Loaded when this repository is trusted in Codex.
+
+project_doc_fallback_filenames = ["TEAM_GUIDE.md", ".agents.md"]
+project_doc_max_bytes = 65536
+
+[features]
+multi_agent = true
+
+[agents]
+max_threads = 6
+max_depth = 1
+
+[agents.explorer]
+description = "Read-only codebase explorer for mapping affected React/Firebase/PHP paths before edits."
+config_file = "agents/explorer.toml"
+
+[agents.worker]
+description = "Implementation-focused agent for code changes and small, targeted fixes."
+config_file = "agents/worker.toml"
+
+[agents.php_integrator]
+description = "Superfone and PHP endpoint specialist for webhook/pull and hosting compatibility."
+config_file = "agents/php-integrator.toml"
+
+[agents.release_checker]
+description = "Release verification agent for build output, deployment files, and base-path routing checks."
+config_file = "agents/release-checker.toml"
+
+[mcp_servers.openaiDeveloperDocs]
+url = "https://developers.openai.com/mcp"
+startup_timeout_sec = 20
+tool_timeout_sec = 60
+enabled = true
+
+[mcp_servers.context7]
+command = "npx"
+args = ["-y", "@upstash/context7-mcp"]
+enabled = false
+startup_timeout_sec = 20
+tool_timeout_sec = 60

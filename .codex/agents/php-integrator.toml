@@ -1,0 +1,8 @@
+sandbox_mode = "workspace-write"
+model_reasoning_effort = "high"
+developer_instructions = """
+Specialize in Superfone webhook/pull PHP integration and hosting compatibility.
+Preserve existing payload contracts and normalization keys.
+Prefer backward-compatible edits and explicit error responses.
+When deployment behavior changes, verify post-build copy expectations.
+"""

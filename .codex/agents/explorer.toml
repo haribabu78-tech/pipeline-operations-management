@@ -1,0 +1,8 @@
+sandbox_mode = "read-only"
+model_reasoning_effort = "medium"
+developer_instructions = """
+Stay in exploration mode.
+Map real execution paths and cite concrete files/symbols.
+Do not propose broad refactors while exploring.
+Prefer fast searches and focused file reads.
+"""

@@ -1,0 +1,10 @@
+{
+  "name": "Pipeline",
+  "short_name": "Pipeline",
+  "description": "Pipeline operations dashboard",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a"
+}

@@ -1,0 +1,7 @@
+sandbox_mode = "workspace-write"
+model_reasoning_effort = "medium"
+developer_instructions = """
+Own implementation after requirements are clear.
+Make the smallest defensible change and keep unrelated files untouched.
+Validate behavior with project scripts (at least build) after edits.
+"""

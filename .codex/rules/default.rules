@@ -1,0 +1,32 @@
+# Block destructive git rewrites.
+prefix_rule(
+  pattern = ["git", "reset", "--hard"],
+  decision = "forbidden",
+  justification = "Do not discard local changes with reset --hard.",
+)
+
+prefix_rule(
+  pattern = ["git", "checkout", "--"],
+  decision = "forbidden",
+  justification = "Do not revert files via checkout --; use targeted edits.",
+)
+
+# Prompt before broad destructive filesystem commands.
+prefix_rule(
+  pattern = ["rm", "-rf"],
+  decision = "prompt",
+  justification = "Recursive deletion is risky; confirm exact scope first.",
+)
+
+prefix_rule(
+  pattern = ["cmd", "/c", "rmdir", "/s", "/q"],
+  decision = "prompt",
+  justification = "Recursive directory deletion in Windows should require confirmation.",
+)
+
+# Prompt before force deleting tracked files.
+prefix_rule(
+  pattern = ["git", "clean", "-fd"],
+  decision = "prompt",
+  justification = "Force clean can remove untracked working files.",
+)

@@ -1,0 +1,14 @@
+{
+  "firestore": [
+    {
+      "database": "pipeline",
+      "rules": "firestore.rules",
+      "indexes": "firestore.indexes.json"
+    },
+    {
+      "database": "asquare-app-db",
+      "rules": "firestore.asquare.rules",
+      "indexes": "firestore.asquare.indexes.json"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+<IfModule mod_env.c>
+  # Optional: set runtime vars for superfone-webhook.php on shared hosting.
+  # Keep real secrets only on server, not in git.
+  # SetEnv INTERAKT_API_KEY "REPLACE_WITH_INTERAKT_API_KEY"
+  # SetEnv INTERAKT_TEMPLATE_NAME "rjy_helicopter_with_flow"
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /pipeline/
+  
+  # Don't rewrite if the request is for a real file or directory
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+  
+  # Exclude assets folder
+  RewriteRule ^assets/ - [L]
+  
+  # Rewrite all other requests to index.html for SPA routing
+  RewriteRule ^ index.html [QSA,L]
+</IfModule>

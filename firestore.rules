@@ -1,0 +1,135 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Frontend-only app currently does auth/role checks in app code.
+    // Firestore rules are scoped to known collections used by the app.
+    match /users/{docId} {
+      allow read, write: if true;
+    }
+
+    match /leads/{docId} {
+      allow read, write: if true;
+    }
+
+    match /workspaces/{docId} {
+      allow read, write: if true;
+    }
+
+    match /tasks/{docId} {
+      allow read, write: if true;
+    }
+
+    match /tasks/{taskId}/messages/{docId} {
+      allow read, write: if true;
+    }
+
+    match /tasks/{taskId}/typing/{userId} {
+      allow read, write: if true;
+    }
+
+    match /tasks/{taskId}/readReceipts/{userId} {
+      allow read, write: if true;
+    }
+
+    match /contacts/{docId} {
+      allow read, write: if true;
+    }
+
+    match /todos/{docId} {
+      allow read, write: if true;
+    }
+
+    match /shifts/{docId} {
+      allow read, write: if true;
+    }
+
+    match /leaveRequests/{docId} {
+      allow read, write: if true;
+    }
+
+    match /overtimeRequests/{docId} {
+      allow read, write: if true;
+    }
+
+    match /shiftIssues/{docId} {
+      allow read, write: if true;
+    }
+
+    match /locations/{docId} {
+      allow read, write: if true;
+    }
+
+    match /locations/{docId}/{document=**} {
+      allow read, write: if true;
+    }
+
+    match /billingTransactions/{docId} {
+      allow read, write: if true;
+    }
+
+    match /files/{docId} {
+      allow read, write: if true;
+    }
+
+    match /taskNotifications/{docId} {
+      allow read, write: if true;
+    }
+
+    match /scans/{docId} {
+      allow read, write: if true;
+    }
+
+    match /superfoneEvents/{docId} {
+      allow read, write: if true;
+    }
+
+    match /leadAssignmentMeta/{docId} {
+      allow read, write: if true;
+    }
+
+    match /telecallerMonthlyPlans/{docId} {
+      allow read, write: if true;
+    }
+
+    match /trackMarshallShifts/{docId} {
+      allow read, write: if true;
+    }
+
+    match /userProfiles/{docId} {
+      allow read, write: if true;
+    }
+
+    match /userSensitiveProfiles/{docId} {
+      allow read, write: if true;
+    }
+
+    match /vendorDetails/{docId} {
+      allow read, write: if true;
+    }
+
+    match /vendorRegistrations/{docId} {
+      allow read, write: if true;
+    }
+
+    match /recentLogins/{docId} {
+      allow read, write: if true;
+    }
+
+    match /vendorLedger/{docId} {
+      allow read, write: if true;
+    }
+
+    match /vendorInvoices/{docId} {
+      allow read, write: if true;
+    }
+
+    match /companyInvoices/{docId} {
+      allow read, write: if true;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
